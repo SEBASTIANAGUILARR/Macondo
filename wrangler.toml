@@ -3,11 +3,11 @@ main = "worker/index.js"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Dominio propio (requiere que macondo.pl esté añadido como zona en Cloudflare)
-routes = [
-  { pattern = "macondo.pl", custom_domain = true },
-  { pattern = "www.macondo.pl", custom_domain = true },
-]
+# Dominio propio: descomentar cuando macondo.pl esté añadido como zona en Cloudflare
+# routes = [
+#   { pattern = "macondo.pl", custom_domain = true },
+#   { pattern = "www.macondo.pl", custom_domain = true },
+# ]
 
 [assets]
 directory = "."
