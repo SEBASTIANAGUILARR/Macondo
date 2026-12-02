@@ -1,0 +1,30 @@
+name = "macondo"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Dominio propio (requiere que macondo.pl esté añadido como zona en Cloudflare)
+routes = [
+  { pattern = "macondo.pl", custom_domain = true },
+  { pattern = "www.macondo.pl", custom_domain = true },
+]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+
+# Antes: [functions."process-email-jobs"] schedule = "*/5 * * * *"
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SITE_URL = "https://macondo.pl"
+ZEPTOMAIL_API_HOST = "api.zeptomail.eu"
+
+# Secretos (se cargan con `npx wrangler secret put NOMBRE`):
+# SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY,
+# STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
+# ZEPTOMAIL_TOKEN, ZEPTOMAIL_FROM_ADDRESS, ZEPTOMAIL_FROM_ADDRESS_COVER, ZEPTOMAIL_FROM_NAME,
+# ADMIN_EMAILS, STAFF_PIN_SALT, STAFF_TOKEN_SECRET

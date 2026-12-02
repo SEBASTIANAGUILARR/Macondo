@@ -65,7 +65,7 @@ exports.handler = async (event) => {
       }]
     });
 
-    const stripe = Stripe(stripeSecret);
+    const stripe = Stripe(stripeSecret, { httpClient: Stripe.createFetchHttpClient() });
     const baseUrl = getBaseUrl();
 
     const session = await stripe.checkout.sessions.create({

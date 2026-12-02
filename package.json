@@ -4,5 +4,12 @@
   "private": true,
   "dependencies": {
     "stripe": "^14.25.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
   }
 }

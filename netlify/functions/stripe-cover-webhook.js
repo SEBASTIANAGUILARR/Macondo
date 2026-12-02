@@ -104,7 +104,7 @@ exports.handler = async (event) => {
       return json(500, { error: 'Missing STRIPE_SECRET_KEY or STRIPE_WEBHOOK_SECRET' });
     }
 
-    const stripe = Stripe(stripeSecret);
+    const stripe = Stripe(stripeSecret, { httpClient: Stripe.createFetchHttpClient() });
 
     const sig = event.headers['stripe-signature'] || event.headers['Stripe-Signature'];
     if (!sig) return json(400, { error: 'Missing stripe-signature header' });
@@ -113,7 +113,7 @@ exports.handler = async (event) => {
       ? Buffer.from(event.body || '', 'base64')
       : Buffer.from(event.body || '', 'utf8');
 
-    const evt = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret);
+    const evt = await stripe.webhooks.constructEventAsync(rawBody, sig, webhookSecret);
 
     if (evt.type !== 'checkout.session.completed') {
       return json(200, { ok: true });

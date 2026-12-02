@@ -22,3 +22,7 @@ Thumbs.db
 *.log
 npm-debug.log*
 Menu Macondo/
+
+.wrangler
+.dev.vars
+node_modules

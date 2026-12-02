@@ -1,0 +1,18 @@
+# Nada de esto debe publicarse como archivo estático
+.git
+.github
+node_modules
+netlify
+netlify.toml
+worker
+wrangler.toml
+.wrangler
+.dev.vars
+package.json
+package-lock.json
+server.js
+start-server.ps1
+*.sql
+*.md
+.gitignore
+.assetsignore
