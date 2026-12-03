@@ -109,7 +109,9 @@ async function isAdminEmail(email) {
   if (!e) return false;
 
   // check admins table
-  const rows = await supabaseRest(`admins?select=email&email=ilike.${encodeURIComponent(e)}&limit=1`);
+  // ilike sin comodines: escapar % y _ para que coincida solo el email exacto
+  const safe = e.replace(/[\\%_]/g, (c) => `\\${c}`);
+  const rows = await supabaseRest(`admins?select=email&email=ilike.${encodeURIComponent(safe)}&limit=1`);
   return Array.isArray(rows) && rows.length > 0;
 }
 

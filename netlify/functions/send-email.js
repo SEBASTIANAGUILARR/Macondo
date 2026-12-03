@@ -51,7 +51,7 @@ async function verifySupabaseSession(accessToken) {
 
 function isAllowedAdmin(user) {
   const allowed = (process.env.ADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  if (allowed.length === 0) return true; // si no configuras ADMIN_EMAILS, permite cualquier sesión válida
+  if (allowed.length === 0) return false; // sin ADMIN_EMAILS nadie puede usarlo
   const email = (user?.email || '').toLowerCase();
   return allowed.includes(email);
 }

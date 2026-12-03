@@ -48,3 +48,11 @@ Al hacer deploy, Wrangler crea los dominios personalizados `macondo.pl` y `www.m
 
 ## Pendiente
 - `confirm-reservation.html` llama a `/.netlify/functions/confirm-reservation`, que no existe en el repo (ya fallaba en Netlify).
+
+## Seguridad (dic 2026)
+- `supabase_security.sql`: activa RLS. Ejecutarlo en Supabase → SQL Editor. Antes, la clave pública permitía leer clientes, reservas, admins, etc.
+- Reservas y disponibilidad de mesas pasan por el servidor (`/api/reservation`, `/api/availability` en `worker/api.js`) con validación y campo trampa anti-bots.
+- Límite de peticiones por IP (`RL_API` 60/min, `RL_STRICT` 5/min para login staff, tickets y reservas).
+- CORS solo para macondo.pl, cabeceras de seguridad y CSP en `_headers`, errores 5xx sin detalles internos.
+- `process-email-jobs` ya no se puede llamar desde fuera (solo el cron).
+- `send-email` y `email-templates` ya no quedan abiertos si falta `ADMIN_EMAILS`.

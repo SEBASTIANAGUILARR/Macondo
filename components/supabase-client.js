@@ -83,10 +83,6 @@ if (typeof window !== 'undefined' && !(window.supabase && window.supabase.create
 const ReservationSystem = {
   // Guardar una nueva reserva
   async createReservation(reservationData) {
-    if (!supabaseClient) {
-      console.error('Supabase no está inicializado');
-      return { success: false, error: 'Supabase no configurado' };
-    }
 
     try {
       const emailNorm = String(reservationData.email || '').trim().toLowerCase();
@@ -119,42 +115,33 @@ const ReservationSystem = {
         created_at: new Date().toISOString()
       };
       
-      console.log('Datos a insertar:', insertData);
-      
-      const { data, error } = await supabaseClient
-        .from('reservations')
-        .insert([insertData])
-        .select();
-
-      if (error) {
+            
+      // La reserva se crea en el servidor (validación + ficha de cliente),
+      // el navegador ya no escribe directamente en la base de datos.
+      const resp = await fetch('/api/reservation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: insertData.nombre,
+          email: insertData.email,
+          telefono: insertData.telefono,
+          fecha: insertData.fecha,
+          horaEntrada: insertData.hora_entrada,
+          personas: insertData.personas,
+          comentarios: insertData.comentarios,
+          mesaSugerida: insertData.mesa_sugerida,
+          lang: insertData.lang,
+          consentNewsletter: !!reservationData?.consentNewsletter,
+          website: reservationData?.website || ''
+        })
+      });
+      const result = await resp.json().catch(() => ({}));
+      if (!resp.ok || !result.success) {
+        const error = { message: result.error || `Error ${resp.status}` };
         console.error('Error al crear reserva:', error);
         return { success: false, error: error.message };
       }
-
-      // Upsert del cliente para panel admin / marketing (best-effort)
-      try {
-        if (reservationData?.consentNewsletter) {
-          await upsertClientFromInteraction({
-            nombre: reservationData.nombre,
-            email: reservationData.email,
-            telefono: reservationData.telefono || null,
-            newsletter: true,
-            incReservas: 1,
-            incPedidos: 0
-          });
-        } else {
-          await upsertClientFromInteraction({
-            nombre: reservationData.nombre,
-            email: reservationData.email,
-            telefono: reservationData.telefono || null,
-            newsletter: false,
-            incReservas: 1,
-            incPedidos: 0
-          });
-        }
-      } catch (e) {
-        console.warn('No se pudo actualizar cliente en clients:', e);
-      }
+      const data = [result.data];
 
       console.log('Reserva creada:', data);
       return { success: true, data: data[0] };
@@ -380,9 +367,7 @@ function setupReservationForm() {
     }
 
     // Crear reserva
-    console.log('Enviando reserva a Supabase:', reservationData);
     const result = await ReservationSystem.createReservation(reservationData);
-    console.log('Resultado de Supabase:', result);
 
     if (result.success) {
       showNotification('¡Reserva realizada con éxito! Te contactaremos pronto.', 'success');
@@ -547,16 +532,13 @@ function reservationsOverlap(existingTime, newTime) {
 }
 
 async function getOccupiedTablesForSlot(fecha, hora) {
-  if (!supabaseClient || !fecha || !hora) return new Set();
+  if (!fecha || !hora) return new Set();
   try {
-    const { data, error } = await supabaseClient
-      .from('reservations')
-      .select('mesa, hora_entrada')
-      .eq('fecha', fecha)
-      .in('estado', ['pendiente', 'confirmada']);
-    if (error || !data) return new Set();
+    const resp = await fetch(`/api/availability?fecha=${encodeURIComponent(fecha)}`);
+    if (!resp.ok) return new Set();
+    const { data } = await resp.json();
     const occupied = new Set();
-    data.forEach(r => {
+    (data || []).forEach(r => {
       if (r.mesa && reservationsOverlap(r.hora_entrada, hora)) {
         occupied.add(String(r.mesa).trim());
       }

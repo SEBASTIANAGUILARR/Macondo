@@ -66,6 +66,7 @@ exports.handler = async (event) => {
     if (!buyer_name || !buyer_email) return json(400, { error: 'Missing buyer_name/buyer_email' });
     if (!consentConfirm) return json(400, { error: 'Missing consentConfirm' });
     if (people.length === 0) return json(400, { error: 'Missing people' });
+    if (people.length > 10) return json(400, { error: 'Máximo 10 personas por registro' });
 
     for (const p of people) {
       const n = String(p.name || '').trim();

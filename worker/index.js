@@ -2,11 +2,35 @@
 // Sirve la web estática (binding ASSETS) y ejecuta las antiguas funciones de Netlify
 // en las mismas rutas /.netlify/functions/<nombre>, así el HTML no cambia.
 import { handlers } from './routes.js';
+import { handleApi } from './api.js';
 import processEmailJobs from '../netlify/functions/process-email-jobs.mjs';
 
 const FN_PREFIXES = ['/.netlify/functions/', '/api/'];
 // Reescrituras 200 que hacía netlify.toml
 const REWRITES = { '/reservas': '/', '/contacto': '/' };
+
+// Orígenes que pueden llamar a la API desde un navegador
+const ALLOWED_ORIGINS = new Set([
+  'https://macondo.pl',
+  'https://www.macondo.pl',
+  'https://macondo.sebastian-aguilargutierrez.workers.dev',
+]);
+
+// Límite de peticiones por IP (binding de Cloudflare; si no existe, no se aplica)
+const STRICT = new Set(['staff-login', 'cover-redeem', 'reservation', 'cover-private-register',
+  'cover-create-checkout-session', 'cover-purchase-manual']);
+const NO_LIMIT = new Set(['stripe-cover-webhook']);
+
+// Funciones que nunca deben llamarse desde fuera (solo por el cron interno)
+const INTERNAL_ONLY = new Set(['process-email-jobs']);
+
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com")',
+};
 
 function syncEnv(env) {
   // Con nodejs_compat process.env ya trae los secretos; esto lo garantiza igualmente.
@@ -46,42 +70,88 @@ function fromNetlifyResult(res) {
   }
   let body = res.body ?? null;
   if (body && res.isBase64Encoded) body = Uint8Array.from(atob(body), c => c.charCodeAt(0));
+  // No filtrar detalles internos (mensajes de Supabase, rutas, etc.) en errores 5xx
+  if ((res.statusCode || 200) >= 500) {
+    console.error('Function error', body);
+    body = JSON.stringify({ error: 'Error interno. Inténtalo de nuevo más tarde.' });
+    headers.set('Content-Type', 'application/json');
+  }
   return new Response(body, { status: res.statusCode || 200, headers });
 }
 
 async function runFunction(name, request, url) {
-  if (name === 'process-email-jobs') return processEmailJobs(request);
   const mod = handlers[name];
   const handler = mod && (mod.handler || mod.default?.handler);
-  if (!handler) {
-    return new Response(JSON.stringify({ error: `Function not found: ${name}` }), {
-      status: 404,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
+  if (!handler) return null;
   const event = await toNetlifyEvent(request, url, name);
   const result = await handler(event, {});
   return fromNetlifyResult(result);
 }
+
+async function rateLimited(env, name, request) {
+  if (NO_LIMIT.has(name)) return false;
+  const limiter = STRICT.has(name) ? env.RL_STRICT : env.RL_API;
+  if (!limiter) return false;
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const { success } = await limiter.limit({ key: `${name}:${ip}` });
+  return !success;
+}
+
+function withApiHeaders(response, request) {
+  const res = new Response(response.body, response);
+  const origin = request.headers.get('Origin');
+  res.headers.delete('Access-Control-Allow-Origin');
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.headers.set('Access-Control-Allow-Origin', origin);
+    res.headers.set('Vary', 'Origin');
+  }
+  res.headers.set('Cache-Control', 'no-store');
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  return res;
+}
+
+const jsonError = (status, error) =>
+  new Response(JSON.stringify({ error }), { status, headers: { 'Content-Type': 'application/json' } });
 
 export default {
   async fetch(request, env, ctx) {
     syncEnv(env);
     const url = new URL(request.url);
 
-    for (const prefix of FN_PREFIXES) {
-      if (url.pathname.startsWith(prefix)) {
-        const name = url.pathname.slice(prefix.length).replace(/\/+$/, '');
-        try {
-          return await runFunction(name, request, url);
-        } catch (err) {
-          console.error(`Function ${name} failed`, err);
-          return new Response(JSON.stringify({ error: 'Internal error' }), {
-            status: 500,
-            headers: { 'Content-Type': 'application/json' },
+    // Redirigir www -> dominio principal
+    if (url.hostname === 'www.macondo.pl') {
+      url.hostname = 'macondo.pl';
+      return Response.redirect(url.toString(), 301);
+    }
+
+    const prefix = FN_PREFIXES.find(p => url.pathname.startsWith(p));
+    if (prefix) {
+      const name = url.pathname.slice(prefix.length).replace(/\/+$/, '');
+      let response;
+      try {
+        if (request.method === 'OPTIONS') {
+          response = new Response(null, {
+            status: 204,
+            headers: {
+              'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+              'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+              'Access-Control-Max-Age': '86400',
+            },
           });
+        } else if (INTERNAL_ONLY.has(name)) {
+          response = jsonError(404, 'Not found');
+        } else if (await rateLimited(env, name, request)) {
+          response = jsonError(429, 'Demasiadas peticiones. Espera un momento y vuelve a intentarlo.');
+        } else {
+          response = (prefix === '/api/' && (await handleApi(request, env, url))) ||
+            (await runFunction(name, request, url)) ||
+            jsonError(404, 'Not found');
         }
+      } catch (err) {
+        console.error(`API ${name} failed`, err);
+        response = jsonError(500, 'Error interno. Inténtalo de nuevo más tarde.');
       }
+      return withApiHeaders(response, request);
     }
 
     const rewrite = REWRITES[url.pathname.replace(/\/+$/, '')];
