@@ -59,7 +59,7 @@
           <div class="ig-fallback">
             <div class="shots">
               <img src="img/vivo-1.jpg" alt="" loading="lazy">
-              <img src="img/fiesta.jpg" alt="" loading="lazy">
+              <img src="img/bar-macondo.jpg" alt="" loading="lazy" style="object-position: center 30%">
               <img src="img/vivo-2.jpg" alt="" loading="lazy">
             </div>
             <div>
