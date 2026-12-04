@@ -68,7 +68,7 @@
           <a class="btn btn-primary" href="/menu" data-i18n="site.taste.all">Ver toda la carta</a>
         </div>
         <div class="taste-photo">
-          <img src="img/vivo-1.jpg" alt="Artistas latinos tocando en Macondo" loading="lazy" width="1100" height="1466">
+          <video src="img/cocteles-macondo.mp4" poster="img/cocteles-macondo-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
         </div>
       </div>
     </section>
@@ -120,6 +120,13 @@
       renderTaste();
       window.addEventListener('languageChanged', renderTaste);
 
+      // Vídeo en bucle sin sonido (quieto si el usuario prefiere menos movimiento)
+      const tv = document.querySelector('.taste-photo video');
+      if (tv) {
+        tv.muted = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { tv.removeAttribute('autoplay'); tv.pause(); }
+        else tv.play().catch(() => {});
+      }
       if (location.pathname === '/reservas' || location.pathname === '/contacto') {
         setTimeout(() => document.getElementById('visitanos')?.scrollIntoView(), 300);
       }
