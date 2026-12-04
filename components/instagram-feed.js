@@ -58,7 +58,7 @@
         this.innerHTML = `
           <div class="ig-fallback">
             <div class="shots">
-              <img src="img/vivo-1.jpg" alt="" loading="lazy">
+              <video src="img/fiesta-macondo.mp4" poster="img/fiesta-macondo-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
               <img src="img/bar-macondo.jpg" alt="" loading="lazy" style="object-position: center 30%">
               <img src="img/vivo-2.jpg" alt="" loading="lazy">
             </div>
@@ -67,6 +67,12 @@
               ${this.followBlock()}
             </div>
           </div>`;
+        const vid = this.querySelector('.shots video');
+        if (vid) {
+          vid.muted = true;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
+          else vid.play().catch(() => {});
+        }
         return;
       }
 

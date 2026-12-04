@@ -183,8 +183,8 @@ p { margin: 0; }
 /* Respaldo cuando aún no hay conexión con Instagram */
 .ig-fallback { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.2rem, 3vw, 2.5rem); align-items: center; }
 .ig-fallback .shots { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-.ig-fallback .shots img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; }
-.ig-fallback .shots img:first-child { grid-row: span 2; aspect-ratio: auto; height: 100%; }
+.ig-fallback .shots img, .ig-fallback .shots video { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; display: block; background: var(--selva-2); }
+.ig-fallback .shots > :first-child { grid-row: span 2; aspect-ratio: auto; height: 100%; }
 .ig-fallback p { font-size: var(--step-1); line-height: 1.45; max-width: 30ch; }
 @media (max-width: 720px) { .ig-fallback { grid-template-columns: 1fr; } }
 
