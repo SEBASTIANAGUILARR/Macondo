@@ -46,3 +46,12 @@ ZEPTOMAIL_API_HOST = "api.zeptomail.eu"
 # STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
 # ZEPTOMAIL_TOKEN, ZEPTOMAIL_FROM_ADDRESS, ZEPTOMAIL_FROM_ADDRESS_COVER, ZEPTOMAIL_FROM_NAME,
 # ADMIN_EMAILS, STAFF_PIN_SALT, STAFF_TOKEN_SECRET
+
+# Vistas previas por rama (Cloudflare Worker Previews)
+[previews.vars]
+SITE_URL = "https://macondo.pl"
+ZEPTOMAIL_API_HOST = "api.zeptomail.eu"
+
+[[previews.kv_namespaces]]
+binding = "IG_KV"
+id = "5a033573c7f148cf9bd8eecf1f06d87d"
