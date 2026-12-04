@@ -156,6 +156,26 @@ export default {
       return withApiHeaders(response, request);
     }
 
+    // Vídeos: respuesta por fragmentos (Range), necesaria en Safari/iPhone
+    if (url.pathname.endsWith('.mp4')) {
+      const asset = await env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }));
+      if (!asset.ok) return asset;
+      const buf = await asset.arrayBuffer();
+      const size = buf.byteLength;
+      const base = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400' };
+      const range = request.headers.get('Range');
+      const m = range && /bytes=(\d*)-(\d*)/.exec(range);
+      if (m) {
+        let start = m[1] === '' ? size - Number(m[2]) : Number(m[1]);
+        let end = m[1] !== '' && m[2] !== '' ? Number(m[2]) : size - 1;
+        if (start < 0) start = 0;
+        if (end >= size) end = size - 1;
+        if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+        return new Response(buf.slice(start, end + 1), { status: 206, headers: { ...base, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1) } });
+      }
+      return new Response(request.method === 'HEAD' ? null : buf, { headers: { ...base, 'Content-Length': String(size) } });
+    }
+
     const redirect = REDIRECTS[url.pathname.replace(/\/+$/, '')];
     if (redirect) return Response.redirect(new URL(redirect, url).toString(), 301);
 
