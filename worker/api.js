@@ -115,3 +115,95 @@ export async function handleApi(request, env, url) {
   if (path === '/api/availability' && request.method === 'GET') return availability(url, env);
   return null;
 }
+
+// ---------------------------------------------------------------------
+// Instagram (@macondo.restauracja): historias y últimas publicaciones.
+// Requiere una cuenta profesional y un token de la "Instagram API with
+// Instagram Login" guardado como secreto INSTAGRAM_TOKEN. El token se
+// renueva solo (cada 60 días caduca) y se guarda en IG_KV.
+// ---------------------------------------------------------------------
+const IG_API = 'https://graph.instagram.com/v23.0';
+const IG_CACHE_KEY = 'https://macondo.pl/__cache/instagram-v1';
+
+async function igToken(env) {
+  if (env.IG_KV) {
+    const stored = await env.IG_KV.get('token');
+    if (stored) return stored;
+  }
+  return env.INSTAGRAM_TOKEN || null;
+}
+
+function slimMedia(m) {
+  const isVideo = m.media_type === 'VIDEO';
+  return {
+    id: m.id,
+    type: m.media_type,
+    src: isVideo ? (m.thumbnail_url || null) : m.media_url,
+    video: isVideo ? m.media_url : null,
+    link: m.permalink,
+    time: m.timestamp,
+    caption: m.caption ? String(m.caption).slice(0, 160) : '',
+  };
+}
+
+async function igFetch(path, token) {
+  const r = await fetch(`${IG_API}${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(token)}`);
+  if (!r.ok) throw new Error(`Instagram ${r.status}`);
+  return r.json();
+}
+
+async function instagram(request, env, ctx) {
+  const cache = caches.default;
+  const hit = await cache.match(IG_CACHE_KEY);
+  if (hit) return new Response(hit.body, hit);
+
+  const token = await igToken(env);
+  if (!token) return json(200, { connected: false });
+
+  const fields = 'id,media_type,media_url,thumbnail_url,permalink,timestamp';
+  let stories = [];
+  let posts = [];
+  let username = 'macondo.restauracja';
+  try {
+    const me = await igFetch('/me?fields=username', token);
+    username = me.username || username;
+  } catch (e) { /* sin nombre no pasa nada */ }
+  try {
+    const s = await igFetch(`/me/stories?fields=${fields}`, token);
+    stories = (s.data || []).map(slimMedia).filter(x => x.src || x.video);
+  } catch (e) { console.warn('IG stories', e.message); }
+  try {
+    const p = await igFetch(`/me/media?fields=${fields},caption&limit=9`, token);
+    posts = (p.data || []).map(slimMedia).filter(x => x.src);
+  } catch (e) {
+    console.warn('IG media', e.message);
+    return json(200, { connected: false, error: 'instagram_unavailable' });
+  }
+
+  const res = new Response(JSON.stringify({ connected: true, username, stories, posts }), {
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' },
+  });
+  ctx && ctx.waitUntil(cache.put(IG_CACHE_KEY, res.clone()));
+  return res;
+}
+
+// Renovar el token (llamado desde el cron una vez al día)
+export async function refreshInstagramToken(env) {
+  const token = await igToken(env);
+  if (!token || !env.IG_KV) return;
+  const last = Number(await env.IG_KV.get('refreshed_at')) || 0;
+  if (Date.now() - last < 7 * 86400000) return; // como mucho una vez por semana
+  const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
+  if (!r.ok) { console.warn('IG refresh', r.status); return; }
+  const j = await r.json();
+  if (j.access_token) {
+    await env.IG_KV.put('token', j.access_token);
+    await env.IG_KV.put('refreshed_at', String(Date.now()));
+  }
+}
+
+export async function handleApiExtra(request, env, url, ctx) {
+  const path = url.pathname.replace(/\/+$/, '');
+  if (path === '/api/instagram' && request.method === 'GET') return instagram(request, env, ctx);
+  return null;
+}

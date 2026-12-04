@@ -1,330 +1,173 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Macondo Bar Latino</title>
-    <base href="/">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <!-- Stripe SDK -->
-    <script src="https://js.stripe.com/v3/"></script>
-    <script src="components/i18n.js"></script>
-    <script src="components/language-selector.js"></script>
-    <script src="components/navbar.js"></script>
-    <script src="components/footer.js"></script>
-    <script src="components/hero.js"></script>
-    <script src="components/supabase-client.js"></script>
-    <script src="components/auth.js"></script>
-    <script src="components/auth-modal.js"></script>
-    <script src="components/orders.js"></script>
-    <script src="components/user-panel.js"></script>
-    <script src="components/cookie-consent.js"></script>
-    <script src="components/analytics-tracker.js"></script>
-    <script>
-        // Inicializar el sistema de idiomas cuando el DOM esté listo
-        document.addEventListener('DOMContentLoaded', () => {
-            // El sistema i18n se inicializa automáticamente
-            console.log('Sistema de idiomas inicializado');
-        });
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macondo · Restaurante y bar latino en Varsovia</title>
+  <meta name="description" content="Cocina de Colombia y Venezuela, cócteles tropicales y música latina en vivo en el centro de Varsovia.">
+  <meta name="theme-color" content="#004400">
+  <base href="/">
+  <link rel="icon" type="image/png" href="img/icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chango&family=Karla:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/macondo.css">
+  <meta property="og:title" content="Macondo · Restaurante y bar latino en Varsovia">
+  <meta property="og:image" content="https://macondo.pl/img/hero-banda-m.jpg">
+  <script src="components/i18n.js"></script>
+  <script src="components/site.js"></script>
+  <script src="components/menu-data.js"></script>
+  <script src="components/instagram-feed.js"></script>
+  <script src="components/supabase-client.js"></script>
+  <script src="components/cookie-consent.js"></script>
+  <script src="components/analytics-tracker.js"></script>
 </head>
-<body class="bg-amber-50">
-    <custom-navbar></custom-navbar>
-    <custom-hero></custom-hero>
+<body>
+  <site-header></site-header>
 
-    <main class="container mx-auto px-4 py-8">
-        <!-- Sección Menú -->
-        <section id="menu" class="mb-16 hidden">
-            <h2 class="text-4xl font-bold text-amber-800 mb-8 text-center" data-i18n="menu.title">Nuestro Menú</h2>
-            <div class="text-center mt-8 mb-16">
-                <a href="menu-viewer.html" class="inline-flex items-center bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-8 rounded-lg transition-colors text-lg">
-                    <i data-feather="menu" class="w-5 h-5 mr-3"></i>
-                    <span data-i18n="common.viewFullMenu">Ver Menú Completo</span>
-                </a>
+  <main id="contenido">
+    <!-- Portada -->
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="hero-word">Macondo<svg class="mariposa" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M31 30c-3-10-11-21-22-22C2 8 1 17 6 23c4 5 10 7 16 7-7 2-13 7-13 14 0 6 7 9 13 4 5-4 8-11 9-17zm2 0c3-10 11-21 22-22 7 0 8 9 3 15-4 5-10 7-16 7 7 2 13 7 13 14 0 6-7 9-13 4-5-4-8-11-9-17z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M32 26v20M32 26l-4-9M32 26l4-9"/></svg></h1>
+        <div class="hero-row">
+          <p class="lead" data-i18n="site.hero.lead">Cocina de Colombia y Venezuela, cócteles tropicales y música latina en vivo en el centro de Varsovia.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/menu" data-i18n="site.hero.menu">Ver la carta</a>
+            <a class="btn btn-ghost" href="#visitanos" data-i18n="site.hero.visit">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo torn-top" style="--torn-color: var(--papel)">
+        <picture>
+          <source media="(max-width: 700px)" srcset="img/hero-banda-m.jpg">
+          <img src="img/hero-banda.jpg" alt="Banda latina tocando en vivo en Macondo" data-i18n-alt="site.hero.photoAlt" width="2000" height="1333" fetchpriority="high">
+        </picture>
+      </div>
+    </section>
+
+    <!-- Esta semana: Instagram -->
+    <section class="section on-dark torn-up" id="esta-semana" style="--torn-color: var(--selva)">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="h-section" data-i18n="site.week.title">Esta semana en Macondo</h2>
+            <p class="lead" data-i18n="site.week.lead">Conciertos, noches de salsa y platos del día. Lo publicamos primero en Instagram.</p>
+          </div>
+        </div>
+        <instagram-feed limit="6"></instagram-feed>
+      </div>
+    </section>
+
+    <!-- Avance de la carta -->
+    <section class="section" id="carta">
+      <div class="wrap taste">
+        <div>
+          <h2 class="h-section" style="color: var(--achiote)" data-i18n="site.taste.title">Para empezar</h2>
+          <p class="lead" style="margin-top:.8rem" data-i18n="site.taste.lead">Arepas, patacones y empanadas hechos aquí, con recetas de la costa y de los Andes.</p>
+          <ul class="taste-list" id="taste-list"></ul>
+          <a class="btn btn-primary" href="/menu" data-i18n="site.taste.all">Ver toda la carta</a>
+        </div>
+        <div class="taste-photo">
+          <img src="img/vivo-2.jpg" alt="" loading="lazy" width="1400" height="1050">
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservas (solo si están activas en el panel) -->
+    <section class="section on-dark torn-up hidden" id="reservas" style="--torn-color: var(--selva)">
+      <div class="wrap">
+        <h2 class="h-section" style="margin-bottom:1.2rem" data-i18n="site.reserve.title">Reserva tu mesa</h2>
+        <div class="reserve-notes">
+          <p data-i18n-html="reservations.policyDuration">Cada reserva tiene una duración máxima de <strong>3 horas</strong> a partir de la hora reservada.</p>
+          <p data-i18n-html="reservations.policyGrace">Si no se presenta en la hora indicada, dispone de un plazo máximo de <strong>30 minutos</strong> de cortesía.</p>
+          <p data-i18n-html="reservations.groupText">¿Necesita una reserva para <strong>más de 10 personas</strong>? Escríbanos directamente.</p>
+        </div>
+        <div id="availability-message" class="hidden"></div>
+        <form id="reservation-form" class="reserve-form">
+          <div class="row">
+            <div><label for="nombre" data-i18n="reservations.fullName">Nombre completo</label><input type="text" id="nombre" required autocomplete="name"></div>
+            <div><label for="email" data-i18n="reservations.email">Correo electrónico</label><input type="email" id="email" required autocomplete="email"></div>
+          </div>
+          <div class="row">
+            <div><label for="telefono" data-i18n="reservations.phone">Teléfono</label><input type="tel" id="telefono" required autocomplete="tel"></div>
+            <div><label for="personas" data-i18n="reservations.people">Personas</label>
+              <select id="personas" required>
+                <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+              </select>
             </div>
-        </section>
-        
-        <!-- Sección Reservas -->
-        <section id="reservas" class="mb-16 bg-white p-8 rounded-lg shadow-lg hidden">
-            <h2 class="text-4xl font-bold text-amber-800 mb-4 text-center" data-i18n="reservations.title">Reserva tu Mesa</h2>
+          </div>
+          <div class="row">
+            <div><label for="fecha" data-i18n="reservations.date">Fecha</label><input type="date" id="fecha" required></div>
+            <div><label for="hora-entrada" data-i18n="reservations.entryTime">Hora</label><select id="hora-entrada" required><option value="" data-i18n="reservations.selectTime">Seleccionar hora</option></select></div>
+          </div>
+          <div><label for="comentarios" data-i18n="reservations.comments">Comentarios</label><textarea id="comentarios" rows="3"></textarea></div>
+          <label class="check"><input id="reservas-consent-confirm" type="checkbox" required><span data-i18n="reservations.consentConfirm">Acepto recibir confirmaciones relacionadas con mi reserva.</span></label>
+          <label class="check"><input id="reservas-consent-marketing" type="checkbox"><span data-i18n="reservations.consentMarketing">Acepto recibir promociones y los próximos eventos.</span></label>
+          <div><button type="submit" class="btn btn-yellow"><span data-i18n="reservations.reserveButton">Reservar mesa</span></button></div>
+          <p class="reserve-notes" style="color:inherit;opacity:.85" data-i18n="reservations.approvalNotice">La reserva debe ser aprobada por nuestro equipo. Recibirás la confirmación por email.</p>
+        </form>
+      </div>
+    </section>
 
-            <div class="max-w-2xl mx-auto mb-6 space-y-3">
-                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-900">
-                    <p class="font-semibold mb-1" data-i18n="reservations.policyTitle">📋 Política de reservas</p>
-                    <ul class="list-disc list-inside space-y-1 text-amber-800">
-                        <li data-i18n-html="reservations.policyDuration">Cada reserva tiene una duración máxima de <strong>3 horas</strong> a partir de la hora reservada.</li>
-                        <li data-i18n-html="reservations.policyGrace">Si no se presenta en la hora indicada, dispone de un plazo máximo de <strong>30 minutos</strong> de cortesía. Pasado ese tiempo, la reserva será cancelada automáticamente.</li>
-                    </ul>
-                </div>
-                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-900 flex items-center justify-between gap-4 flex-wrap">
-                    <p data-i18n-html="reservations.groupText">👥 ¿Necesita una reserva para <strong>más de 10 personas</strong>? Escríbanos directamente.</p>
-                    <a href="mailto:rezerwacjemacondo@gmail.com" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors text-sm flex-shrink-0">
-                        <i data-feather="mail" class="w-4 h-4"></i>
-                        <span data-i18n="reservations.groupEmail">Enviar email</span>
-                    </a>
-                </div>
-            </div>
+    <!-- Visítanos -->
+    <section class="section on-red torn-up" id="visitanos" style="--torn-color: var(--achiote)">
+      <div class="wrap visit">
+        <div>
+          <h2 class="h-section" data-i18n="site.visit.title">Visítanos</h2>
+          <dl>
+            <div><dt data-i18n="site.visit.address">Dirección</dt><dd id="info-address"></dd></div>
+            <div><dt data-i18n="site.visit.phone">Teléfono</dt><dd><a id="info-phone"></a></dd></div>
+            <div><dt data-i18n="site.visit.email">Email de reservas</dt><dd><a id="info-email"></a></dd></div>
+          </dl>
+          <a class="btn btn-yellow" id="info-maps" target="_blank" rel="noopener" data-i18n="site.visit.directions">Abrir en Google Maps</a>
+          <p class="note" style="margin-top:1.2rem" data-i18n="site.visit.groups">Para grupos de más de 10 personas, escríbenos.</p>
+        </div>
+        <iframe class="map" title="Mapa de Macondo en Varsovia" data-i18n-title="site.visit.mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=52.2250841,21.01948&z=16&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
 
-            <div id="availability-message" class="hidden max-w-2xl mx-auto mb-4"></div>
+  <site-footer></site-footer>
 
-            <div class="max-w-2xl mx-auto">
-                <form id="reservation-form" class="space-y-4">
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label for="nombre" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.fullName">Nombre Completo</label>
-                            <input type="text" id="nombre" required class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        </div>
-                        
-                        <div>
-                            <label for="email" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.email">Correo Electrónico</label>
-                            <input type="email" id="email" required class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        </div>
-                    </div>
-                    
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label for="telefono" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.phone">Teléfono</label>
-                            <input type="tel" id="telefono" required class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        </div>
-                        
-                        <div>
-                            <label for="personas" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.people">Personas</label>
-                            <select id="personas" required class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <option value="1" data-i18n="reservations.person1">1 persona</option>
-                                <option value="2" data-i18n="reservations.person2">2 personas</option>
-                                <option value="3" data-i18n="reservations.person3">3 personas</option>
-                                <option value="4" data-i18n="reservations.person4">4 personas</option>
-                                <option value="5" data-i18n="reservations.person5">5 personas</option>
-                                <option value="6" data-i18n="reservations.person6">6 personas</option>
-                                <option value="7" data-i18n="reservations.person7">7 personas</option>
-                                <option value="8" data-i18n="reservations.person8">8 personas</option>
-                                <option value="9" data-i18n="reservations.person9">9 personas</option>
-                                <option value="10" data-i18n="reservations.person10">10 personas</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label for="fecha" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.date">Fecha</label>
-                            <input type="date" id="fecha" required class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        </div>
-                        
-                        <div>
-                            <label for="hora-entrada" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.entryTime">Hora</label>
-                            <select id="hora-entrada" required class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <option value="" data-i18n="reservations.selectTime">Seleccionar hora</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <label for="comentarios" class="block text-amber-700 font-medium mb-1" data-i18n="reservations.comments">Comentarios Especiales</label>
-                        <textarea id="comentarios" rows="3" class="w-full p-3 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Alergias, ocasión especial, preferencias..."></textarea>
-                    </div>
+  <script>
+    (function () {
+      const INFO = window.MACONDO_INFO;
+      document.getElementById('info-address').textContent = INFO.address;
+      const ph = document.getElementById('info-phone'); ph.textContent = INFO.phone; ph.href = INFO.phoneHref;
+      const em = document.getElementById('info-email'); em.textContent = INFO.email; em.href = 'mailto:' + INFO.email;
+      document.getElementById('info-maps').href = INFO.maps;
 
-                    <div class="space-y-3 w-full">
-                        <div class="flex items-start gap-3 text-sm text-gray-700 w-full">
-                            <input id="reservas-consent-confirm" type="checkbox" required class="mt-1 flex-shrink-0">
-                            <span class="flex-1 min-w-0"><span data-i18n="reservations.consentConfirm">Acepto recibir confirmaciones relacionadas con mi reserva o pedido.</span> <span class="text-red-600 font-bold">*</span></span>
-                        </div>
+      // Avance de la carta con platos reales
+      const pick = [['entradas', 'Patacones con carne', 'img/plato-patacones.jpg'], ['entradas', 'Arepas con carne', 'img/plato-arepas.jpg'],
+                    ['entradas', 'Empanadas con carne', 'img/plato-empanadas.jpg'], ['principales', 'Bandeja paisa', 'img/plato-bandeja.jpg']];
+      const find = (cat, name) => {
+        const c = window.MACONDO_MENU.food.find(x => x.id === cat);
+        for (const g of c.groups) for (const it of g.items) if (it.n === name) return it;
+      };
+      const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function renderTaste() {
+        const lang = (window.i18n && window.i18n.getCurrentLanguage()) || 'es';
+        document.getElementById('taste-list').innerHTML = pick.map(([cat, name, img]) => {
+          const it = find(cat, name);
+          return `<li><img src="${img}" alt="" loading="lazy"><div><div class="name">${esc(it.n)}</div><div class="desc">${esc(it.d ? (it.d[lang] || it.d.es) : '')}</div></div><div class="price">${it.p} zł</div></li>`;
+        }).join('');
+      }
+      renderTaste();
+      window.addEventListener('languageChanged', renderTaste);
 
-                        <div class="flex items-start gap-3 text-sm text-gray-700 w-full">
-                            <input id="reservas-consent-marketing" type="checkbox" class="mt-1 flex-shrink-0">
-                            <span class="flex-1 min-w-0" data-i18n="reservations.consentMarketing">Acepto recibir promociones y los próximos eventos.</span>
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
-                        <span data-i18n="reservations.reserveButton">Reservar Mesa</span>
-                    </button>
-
-                    <div class="mt-4 bg-amber-100 border border-amber-200 text-amber-800 font-semibold p-4 rounded-lg text-center">
-                        <span data-i18n="reservations.approvalNotice">Gracias por reservar en Macondo. La reserva debe ser aprobada por nuestro equipo. Recibirás esta confirmación vía email.</span>
-                    </div>
-
-                    <div class="mt-3 bg-white border border-amber-200 text-amber-900 p-4 rounded-lg">
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                            <div class="text-sm font-semibold">
-                                <span data-i18n="reservations.noConfirmation">¿No has recibido confirmación por parte de nuestro equipo?</span>
-                                <span>
-                                    <span data-i18n="reservations.contactUs">Contáctanos</span>
-                                    <span class="font-bold">(+48 600 212 533)</span>
-                                </span>
-                            </div>
-                            <a href="tel:+48600212533" class="inline-flex items-center justify-center bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
-                                <i data-feather="phone" class="w-4 h-4 mr-2"></i>
-                                <span data-i18n="reservations.callButton">Llamar</span>
-                            </a>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </section>
-        
-        <!-- Sección Eventos -->
-        <section id="eventos" class="mb-16 hidden">
-            <h2 class="text-4xl font-bold text-amber-800 mb-8 text-center" data-i18n="events.title">Eventos y Noches Especiales</h2>
-            
-            <div id="eventos-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                    <img src="events-live-1.jpg" alt="Música en vivo en Macondo" class="w-full h-64 lg:h-72 object-cover" loading="lazy">
-                    <div class="p-4">
-                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-semibold mb-3" data-i18n="events.home.badge">Cada fin de semana</div>
-                        <h4 class="text-xl font-bold text-amber-800" data-i18n="events.home.card3Title">Artistas locales TOP</h4>
-                        <p class="text-gray-700 mb-4" data-i18n="events.home.card3Description">Los más concurridos y sonados: los top de los artistas latinos de Polonia, en vivo en Macondo.</p>
-                        <a href="events.html" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded transition-colors">
-                            <span data-i18n="events.viewAllEvents">Ver Todos los Eventos</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                    <img src="events-live-2.jpg" alt="Artistas latinos en vivo" class="w-full h-64 lg:h-72 object-cover" loading="lazy">
-                    <div class="p-4">
-                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-semibold mb-3" data-i18n="events.home.badge">Cada fin de semana</div>
-                        <h4 class="text-xl font-bold text-amber-800" data-i18n="events.home.card2Title">Noches latinas</h4>
-                        <p class="text-gray-700 mb-4" data-i18n="events.home.card2Description">Un ambiente vibrante, ritmos latinos y la mejor energía para disfrutar con amigos.</p>
-                        <a href="#reservas" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded transition-colors">
-                            <span data-i18n="events.reserveCta">Reservar</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                    <img src="events-live-3.jpg" alt="Artistas latinos en Polonia" class="w-full h-64 lg:h-72 object-cover" loading="lazy">
-                    <div class="p-4">
-                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-semibold mb-3" data-i18n="events.home.badge">Cada fin de semana</div>
-                        <h4 class="text-xl font-bold text-amber-800" data-i18n="events.home.card3Title">Artistas locales TOP</h4>
-                        <p class="text-gray-700 mb-4" data-i18n="events.home.card3Description">Los más concurridos y sonados: los top de los artistas latinos de Polonia, en vivo en Macondo.</p>
-                        <a href="events.html" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded transition-colors">
-                            <span data-i18n="events.viewAllEvents">Ver Todos los Eventos</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mt-8 text-center">
-                <a href="events.html" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
-                    <span data-i18n="events.viewAllEvents">Ver Todos los Eventos</span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <div id="contacto"></div>
-    <custom-footer></custom-footer>
-
-    <script>
-        feather.replace();
-
-        let siteConfig = {
-            reservations_enabled: true,
-            menu_enabled: true,
-            events_enabled: true,
-            orders_enabled: true,
-            covers_enabled: true,
-        };
-
-        async function loadSiteConfigPublic() {
-            try {
-                const resp = await fetch('/.netlify/functions/site-config', { method: 'GET' });
-                const data = await resp.json().catch(() => ({}));
-                if (resp.ok && data && data.config) {
-                    siteConfig = { ...siteConfig, ...data.config };
-                }
-            } catch (e) {}
-        }
-
-        function hideSectionWithMessage(sectionId, message) {
-            const el = document.getElementById(sectionId);
-            if (!el) return;
-            el.classList.add('hidden');
-        }
-        
-        // Selección de mesas
-        if (history.scrollRestoration) {
-            history.scrollRestoration = 'manual';
-        }
-        window.scrollTo(0, 0);
-
-        document.addEventListener('DOMContentLoaded', async () => {
-            window.scrollTo(0, 0);
-            try {
-                await loadSiteConfigPublic();
-            } catch (e) {}
-
-            if (siteConfig.menu_enabled) {
-                document.getElementById('menu')?.classList.remove('hidden');
-            }
-            if (siteConfig.reservations_enabled) {
-                document.getElementById('reservas')?.classList.remove('hidden');
-                const navbar = document.querySelector('custom-navbar');
-                const hero = document.querySelector('custom-hero');
-                if (navbar?.shadowRoot) {
-                    const navLink = navbar.shadowRoot.getElementById('nav-reservas-link');
-                    if (navLink) navLink.style.display = '';
-                }
-                if (hero?.shadowRoot) {
-                    const heroBtn = hero.shadowRoot.getElementById('hero-reservas-btn');
-                    if (heroBtn) heroBtn.style.display = '';
-                }
-            }
-            if (siteConfig.events_enabled) {
-                document.getElementById('eventos')?.classList.remove('hidden');
-            }
-
-            try {
-                window.authModal = new AuthModal();
-                window.authModal.init();
-            } catch (error) {
-                console.error('❌ Error inicializando AuthModal:', error);
-            }
-
-            try {
-                window.userPanel = new UserPanel();
-                window.userPanel.init();
-            } catch (error) {
-                console.error('❌ Error inicializando UserPanel:', error);
-            }
-
-            if (typeof feather !== 'undefined') {
-                feather.replace();
-            }
-
-            const hash = (window.location.hash || '').replace('#', '');
-            const path = String(window.location.pathname || '').toLowerCase();
-            const routeTarget = !hash && (path === '/reservas' ? 'reservas' : (path === '/contacto' ? 'contacto' : ''));
-            const targetId = hash || routeTarget;
-
-            if (targetId) {
-                const target = document.getElementById(targetId);
-                if (target) {
-                    const scrollToTarget = () => {
-                        const offset = 90;
-                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                        window.scrollTo({ top, behavior: 'auto' });
-                    };
-
-                    scrollToTarget();
-
-                    let attempts = 0;
-                    const maxAttempts = 12;
-                    const timer = setInterval(() => {
-                        attempts += 1;
-                        scrollToTarget();
-                        if (attempts >= maxAttempts) {
-                            clearInterval(timer);
-                        }
-                    }, 200);
-                }
-            }
-
-        });
-    </script>
+      // Secciones activables desde el panel de admin
+      window.loadMacondoConfig().then(cfg => {
+        if (cfg.reservations_enabled) document.getElementById('reservas').classList.remove('hidden');
+        const target = location.hash ? document.querySelector(location.hash) : null;
+        if (target) target.scrollIntoView();
+      });
+      if (location.pathname === '/reservas' || location.pathname === '/contacto') {
+        setTimeout(() => document.getElementById(location.pathname === '/reservas' ? 'reservas' : 'visitanos')?.scrollIntoView(), 300);
+      }
+    })();
+  </script>
 </body>
 </html>

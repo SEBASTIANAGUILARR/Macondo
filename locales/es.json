@@ -320,5 +320,69 @@
     "viewBarMenu": "Carta de Bar",
     "reserveNow": "Reservar Ahora",
     "contact": "Contacto"
+  },
+  "site": {
+    "nav": {
+      "menu": "La carta",
+      "week": "Esta semana",
+      "visit": "Visítanos",
+      "reserve": "Reservar",
+      "call": "Llamar",
+      "open": "Abrir menú",
+      "close": "Cerrar menú",
+      "home": "Inicio",
+      "skip": "Saltar al contenido"
+    },
+    "hero": {
+      "lead": "Cocina de Colombia y Venezuela, cócteles tropicales y música latina en vivo en el centro de Varsovia.",
+      "menu": "Ver la carta",
+      "visit": "Cómo llegar",
+      "photoAlt": "Banda latina tocando en vivo en Macondo"
+    },
+    "week": {
+      "title": "Esta semana en Macondo",
+      "lead": "Conciertos, noches de salsa y platos del día. Lo publicamos primero en Instagram.",
+      "stories": "Historias de hoy",
+      "posts": "Últimas publicaciones",
+      "follow": "Seguir en Instagram",
+      "fallback": "Las noches de música, los conciertos y las novedades de la semana se anuncian en nuestro Instagram.",
+      "close": "Cerrar",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "viewOnIg": "Ver en Instagram"
+    },
+    "taste": {
+      "title": "Para empezar",
+      "lead": "Arepas, patacones y empanadas hechos aquí, con recetas de la costa y de los Andes.",
+      "all": "Ver toda la carta"
+    },
+    "visit": {
+      "title": "Visítanos",
+      "address": "Dirección",
+      "phone": "Teléfono",
+      "email": "Email de reservas",
+      "directions": "Abrir en Google Maps",
+      "groups": "Para grupos de más de 10 personas, escríbenos.",
+      "mapTitle": "Mapa de Macondo en Varsovia"
+    },
+    "reserve": {
+      "title": "Reserva tu mesa"
+    },
+    "footer": {
+      "tagline": "Restaurante y bar latino en Varsovia.",
+      "credit": "Web hecha por Sebastian Aguilar"
+    },
+    "carta": {
+      "title": "La carta",
+      "lead": "Precios en złoty. Los nombres de los platos son los de casa: si tienes dudas, pregúntanos.",
+      "food": "Comida",
+      "drinks": "Bebidas",
+      "service": "Añadimos un 10 % de servicio en grupos de 5 o más personas.",
+      "feedback": "¿Algo no estuvo bien? Díselo al equipo o escríbenos a",
+      "glass": "copa",
+      "bottle": "botella",
+      "small": "0,33 l",
+      "large": "1 l"
+    }
   }
 }

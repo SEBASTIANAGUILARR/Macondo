@@ -2,7 +2,7 @@
 // Sirve la web estática (binding ASSETS) y ejecuta las antiguas funciones de Netlify
 // en las mismas rutas /.netlify/functions/<nombre>, así el HTML no cambia.
 import { handlers } from './routes.js';
-import { handleApi } from './api.js';
+import { handleApi, handleApiExtra, refreshInstagramToken } from './api.js';
 import processEmailJobs from '../netlify/functions/process-email-jobs.mjs';
 
 const FN_PREFIXES = ['/.netlify/functions/', '/api/'];
@@ -105,7 +105,7 @@ function withApiHeaders(response, request) {
     res.headers.set('Access-Control-Allow-Origin', origin);
     res.headers.set('Vary', 'Origin');
   }
-  res.headers.set('Cache-Control', 'no-store');
+  if (!res.headers.get('Cache-Control')) res.headers.set('Cache-Control', 'no-store');
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
   return res;
 }
@@ -143,7 +143,7 @@ export default {
         } else if (await rateLimited(env, name, request)) {
           response = jsonError(429, 'Demasiadas peticiones. Espera un momento y vuelve a intentarlo.');
         } else {
-          response = (prefix === '/api/' && (await handleApi(request, env, url))) ||
+          response = (prefix === '/api/' && ((await handleApi(request, env, url)) || (await handleApiExtra(request, env, url, ctx)))) ||
             (await runFunction(name, request, url)) ||
             jsonError(404, 'Not found');
         }
@@ -171,5 +171,8 @@ export default {
       body: JSON.stringify({ next_run: new Date(controller.scheduledTime + 5 * 60 * 1000).toISOString() }),
     });
     ctx.waitUntil(processEmailJobs(req).then(r => r.text()).then(t => console.log('cron', t)));
+    // Una vez al día (a las 4:00 UTC) renovar el permiso de Instagram
+    const d = new Date(controller.scheduledTime);
+    if (d.getUTCHours() === 4 && d.getUTCMinutes() < 5) ctx.waitUntil(refreshInstagramToken(env));
   },
 };

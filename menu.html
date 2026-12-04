@@ -1,313 +1,112 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú Completo - Macondo Bar Latino</title>
-    <base href="/">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="components/i18n.js"></script>
-    <script src="components/language-selector.js"></script>
-    <script src="components/supabase-client.js"></script>
-    <script src="components/navbar.js"></script>
-    <script src="components/footer.js"></script>
-    <script src="components/auth.js"></script>
-    <script src="components/auth-modal.js"></script>
-    <script src="components/orders.js"></script>
-    <script src="components/user-panel.js"></script>
-    <script src="components/cookie-consent.js"></script>
-    <script src="components/analytics-tracker.js"></script>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            try {
-                const path = String(window.location.pathname || '').toLowerCase();
-                if (path === '/menu.html') {
-                    window.location.replace('/menu');
-                    return;
-                }
-            } catch (e) {}
-
-            if (typeof feather !== 'undefined') {
-                feather.replace();
-            }
-            
-            try {
-                window.authModal = new AuthModal();
-                window.authModal.init();
-            } catch (error) {
-                console.error('❌ Error inicializando AuthModal:', error);
-            }
-            
-            try {
-                window.userPanel = new UserPanel();
-                window.userPanel.init();
-            } catch (error) {
-                console.error('❌ Error inicializando UserPanel:', error);
-            }
-        });
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La carta · Macondo</title>
+  <meta name="description" content="Arepas, patacones, bandeja paisa, ceviches, cócteles y más. La carta de Macondo en Varsovia.">
+  <meta name="theme-color" content="#f1e3c6">
+  <base href="/">
+  <link rel="icon" type="image/png" href="img/icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chango&family=Karla:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/macondo.css">
+  <script src="components/i18n.js"></script>
+  <script src="components/site.js"></script>
+  <script src="components/menu-data.js"></script>
+  <script src="components/cookie-consent.js"></script>
+  <script src="components/analytics-tracker.js"></script>
 </head>
-<body class="bg-amber-50">
-    <custom-navbar></custom-navbar>
+<body>
+  <site-header page="menu" solid></site-header>
 
-    <div class="container mx-auto px-4 py-8 mt-20">
-        <!-- Header del Menú -->
-        <div class="text-center mb-12">
-            <h1 class="text-5xl font-bold text-amber-800 mb-4" data-i18n="menu.fullTitle">Menú Completo</h1>
-            <p class="text-xl text-gray-600" data-i18n="menu.fullSubtitle">Descubre todos nuestros platos y bebidas tradicionales</p>
-        </div>
+  <main id="contenido">
+    <header class="carta-hero wrap">
+      <h1 data-i18n="site.carta.title">La carta</h1>
+      <p class="lead" data-i18n="site.carta.lead">Precios en złoty. Los nombres de los platos son los de casa: si tienes dudas, pregúntanos.</p>
+    </header>
 
-        <!-- Filtros -->
-        <div class="mb-8 flex flex-wrap gap-4 justify-center">
-            <button class="filter-btn px-6 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors" data-category="all">
-                <span data-i18n="menu.filters.all">Todos</span>
-            </button>
-            <button class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="platos">
-                <span data-i18n="menu.filters.dishes">Platos</span>
-            </button>
-            <button class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="bebidas">
-                <span data-i18n="menu.filters.drinks">Bebidas</span>
-            </button>
-            <button class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="postres">
-                <span data-i18n="menu.filters.desserts">Postres</span>
-            </button>
-        </div>
-
-        <!-- Platos Principales -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-amber-800 mb-8 text-center" data-i18n="menu.colombianDishes">Platos Típicos Colombianos</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="platos-section">
-                <p class="text-gray-500 text-center py-8 col-span-full" data-i18n="menu.loadingDishes">Cargando platos...</p>
-            </div>
-        </section>
-
-        <!-- Bebidas -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-amber-800 mb-8 text-center" data-i18n="menu.drinks">Bebidas y Cócteles</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="bebidas-section">
-                <p class="text-gray-500 text-center py-8 col-span-full" data-i18n="menu.loadingDrinks">Cargando bebidas...</p>
-            </div>
-        </section>
-
-        <!-- Ofertas -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-amber-800 mb-8 text-center" data-i18n="menu.specialOffers">Ofertas Especiales</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="ofertas-section">
-                <p class="text-gray-500 text-center py-8 col-span-full" data-i18n="menu.loadingOffers">Cargando ofertas...</p>
-            </div>
-        </section>
-
-        <!-- Botón para volver -->
-        <div class="text-center mb-8">
-            <a href="index.html" class="inline-flex items-center bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
-                <i data-feather="arrow-left" class="w-5 h-5 mr-2"></i>
-                <span data-i18n="common.backHome">Volver al Inicio</span>
-            </a>
-        </div>
+    <div class="carta-tabs">
+      <div class="wrap" role="tablist" aria-label="Carta">
+        <button class="tab" role="tab" id="tab-food" aria-controls="panel" aria-selected="true" data-tab="food" data-i18n="site.carta.food">Comida</button>
+        <button class="tab" role="tab" id="tab-drinks" aria-controls="panel" aria-selected="false" data-tab="drinks" data-i18n="site.carta.drinks">Bebidas</button>
+        <nav class="cat-links" id="cat-links" aria-label="Secciones"></nav>
+      </div>
     </div>
 
-    <custom-footer></custom-footer>
+    <div class="wrap" id="panel" role="tabpanel" aria-labelledby="tab-food"></div>
 
-    <script>
-        let menuSupabaseClient = window.supabaseClient;
+    <div class="wrap carta-foot">
+      <p data-i18n="site.carta.service">Añadimos un 10 % de servicio en grupos de 5 o más personas.</p>
+      <p><span data-i18n="site.carta.feedback">¿Algo no estuvo bien? Díselo al equipo o escríbenos a</span> <a href="mailto:macondoreklamacje@gmail.com">macondoreklamacje@gmail.com</a></p>
+    </div>
+  </main>
 
-        let siteConfig = {
-            reservations_enabled: true,
-            menu_enabled: true,
-            events_enabled: true,
-            orders_enabled: true,
-            covers_enabled: true,
-        };
+  <site-footer></site-footer>
 
-        async function loadSiteConfigPublic() {
-            try {
-                const resp = await fetch('/.netlify/functions/site-config', { method: 'GET' });
-                const data = await resp.json().catch(() => ({}));
-                if (resp.ok && data && data.config) {
-                    siteConfig = { ...siteConfig, ...data.config };
-                }
-            } catch (e) {}
-        }
-        
-        let allMenuItems = [];
-        let currentFilter = 'all';
+  <script>
+    (function () {
+      const M = window.MACONDO_MENU;
+      const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const L = () => (window.i18n && window.i18n.getCurrentLanguage()) || 'es';
+      const tx = v => (v && typeof v === 'object') ? (v[L()] || v.es) : v;
+      const t = (k, fb) => { const v = window.i18n && window.i18n.t(k); return v && v !== k ? v : fb; };
+      let tab = location.hash === '#bebidas' ? 'drinks' : 'food';
 
-        // Cargar menú desde Supabase
-        async function loadMenu() {
-            try {
-                if (!menuSupabaseClient) {
-                    console.error('Supabase no está listo para cargar el menú');
-                    const platosContainer = document.getElementById('platos-section');
-                    const bebidasContainer = document.getElementById('bebidas-section');
-                    const ofertasContainer = document.getElementById('ofertas-section');
-                    if (platosContainer) platosContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar los platos.</p>';
-                    if (bebidasContainer) bebidasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar las bebidas.</p>';
-                    if (ofertasContainer) ofertasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar las ofertas.</p>';
-                    return;
-                }
-                const { data: items, error } = await menuSupabaseClient
-                    .from('menu_items')
-                    .select('*')
-                    .eq('activo', true)
-                    .order('nombre', { ascending: true });
-                
-                if (error) {
-                    console.error('Error cargando menú:', error);
-                    const platosContainer = document.getElementById('platos-section');
-                    const bebidasContainer = document.getElementById('bebidas-section');
-                    const ofertasContainer = document.getElementById('ofertas-section');
-                    if (platosContainer) platosContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar los platos.</p>';
-                    if (bebidasContainer) bebidasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar las bebidas.</p>';
-                    if (ofertasContainer) ofertasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar las ofertas.</p>';
-                    return;
-                }
-                
-                allMenuItems = items || [];
-                renderMenu();
-                
-            } catch (err) {
-                console.error('Error en loadMenu:', err);
-                const platosContainer = document.getElementById('platos-section');
-                const bebidasContainer = document.getElementById('bebidas-section');
-                const ofertasContainer = document.getElementById('ofertas-section');
-                if (platosContainer) platosContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar los platos.</p>';
-                if (bebidasContainer) bebidasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar las bebidas.</p>';
-                if (ofertasContainer) ofertasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No se pudieron cargar las ofertas.</p>';
-            }
-        }
-        
-        // Renderizar menú
-        function renderMenu() {
-            const platos = allMenuItems.filter(i => i.categoria === 'plato');
-            const bebidas = allMenuItems.filter(i => i.categoria === 'bebida');
-            const ofertas = allMenuItems.filter(i => i.categoria === 'oferta');
-            
-            // Renderizar platos
-            const platosContainer = document.getElementById('platos-section');
-            if (platos.length > 0) {
-                platosContainer.innerHTML = platos.map(item => renderMenuItem(item, 'platos')).join('');
-            } else {
-                platosContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No hay platos disponibles.</p>';
-            }
-            
-            // Renderizar bebidas
-            const bebidasContainer = document.getElementById('bebidas-section');
-            if (bebidas.length > 0) {
-                bebidasContainer.innerHTML = bebidas.map(item => renderMenuItem(item, 'bebidas')).join('');
-            } else {
-                bebidasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No hay bebidas disponibles.</p>';
-            }
-            
-            // Renderizar ofertas
-            const ofertasContainer = document.getElementById('ofertas-section');
-            if (ofertas.length > 0) {
-                ofertasContainer.innerHTML = ofertas.map(item => renderMenuItem(item, 'ofertas')).join('');
-            } else {
-                ofertasContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">No hay ofertas disponibles.</p>';
-            }
-            
-            // Reinicializar feather icons
-            if (typeof feather !== 'undefined') {
-                feather.replace();
-            }
-            
-            // Aplicar filtro actual
-            applyFilter();
-        }
-        
-        // Renderizar un item del menú
-        function renderMenuItem(item, category) {
-            const priceFormatted = item.precio.toFixed(2).replace('.', ',');
-            const itemId = item.nombre.toLowerCase().replace(/\s+/g, '-');
-            
-            return `
-                <div class="menu-item" data-category="${category}">
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                    ${item.imagen_url ? `<img src="${item.imagen_url}" alt="${item.nombre}" class="w-full h-48 object-cover">` : '<div class="w-full h-48 bg-gray-200 flex items-center justify-center text-4xl">🍽️</div>'}
-                    <div class="p-4">
-                        <h3 class="text-xl font-bold text-amber-800 mb-2">${item.nombre}</h3>
-                        <p class="text-gray-600 mb-3">${item.descripcion || ''}</p>
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-amber-600 font-bold text-lg">${priceFormatted} PLN</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-        
-        // Aplicar filtro
-        function applyFilter() {
-            const menuItems = document.querySelectorAll('.menu-item');
-            menuItems.forEach(item => {
-                if (currentFilter === 'all' || item.dataset.category === currentFilter) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
-
-        async function startMenu() {
-            await loadSiteConfigPublic();
-
-            if (!siteConfig.menu_enabled) {
-                const container = document.querySelector('.container');
-                if (container) {
-                    container.innerHTML = `
-                        <div class="bg-white rounded-lg shadow-md p-8 text-center">
-                            <div class="text-3xl font-bold text-amber-800 mb-2">Menú deshabilitado temporalmente</div>
-                            <div class="text-gray-600">Vuelve a intentarlo más tarde.</div>
-                        </div>
-                    `;
-                }
-                return;
-            }
-
-            if (!window.supabaseClient) {
-                await new Promise(resolve => {
-                    const done = () => {
-                        window.removeEventListener('supabase-ready', done);
-                        resolve();
-                    };
-                    window.addEventListener('supabase-ready', done);
-                    setTimeout(done, 2500);
-                });
-            }
-
-            menuSupabaseClient = window.supabaseClient;
-
-            // Sistema de filtros
-            const filterBtns = document.querySelectorAll('.filter-btn');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentFilter = btn.dataset.category;
-                    
-                    // Actualizar botones
-                    filterBtns.forEach(b => {
-                        b.classList.remove('bg-amber-600', 'text-white');
-                        b.classList.add('bg-gray-200', 'text-gray-700');
-                    });
-                    btn.classList.remove('bg-gray-200', 'text-gray-700');
-                    btn.classList.add('bg-amber-600', 'text-white');
-
-                    applyFilter();
-                });
-            });
-
-            // Cargar menú dinámico
-            loadMenu();
-            
-            // Reemplazar feather icons
-            feather.replace();
-        }
-
-        document.addEventListener('DOMContentLoaded', startMenu);
-    </script>
+      function price(p) { return typeof p === 'number' ? `${p} zł` : `${p}`; }
+      function note(n) {
+        if (n === 'glassBottle') return `${t('site.carta.glass', 'copa')} 125 ml / ${t('site.carta.bottle', 'botella')} 750 ml`;
+        if (n === 'smallLarge') return `${t('site.carta.small', '0,33 l')} / ${t('site.carta.large', '1 l')}`;
+        return '';
+      }
+      function item(it, withImg) {
+        const d = it.d ? `<p class="d">${esc(tx(it.d))}</p>` : '';
+        const body = `<div><div class="line"><span class="n">${esc(tx(it.n))}</span><span class="dots" aria-hidden="true"></span><span class="p">${esc(price(it.p))}</span></div>${d}</div>`;
+        if (withImg && it.img) return `<li class="item has-img"><img src="${it.img}" alt="" loading="lazy">${body}</li>`;
+        return `<li class="item">${body}</li>`;
+      }
+      function group(g) {
+        const hasImg = !!g.img;
+        const name = g.name ? `<h3>${esc(tx(g.name))}</h3>` : '';
+        const gd = g.d ? `<p class="gdesc">${esc(tx(g.d))}</p>` : '';
+        const gn = g.note ? `<p class="gnote">${esc(note(g.note))}</p>` : '';
+        const itemsHaveImg = g.items.some(i => i.img);
+        return `<div class="carta-group ${hasImg ? '' : 'no-img'}">
+          ${hasImg ? `<img class="gimg" src="${g.img}" alt="" loading="lazy">` : ''}
+          ${name ? `<div>${name}${gd}${gn}</div>` : (gd || gn ? `<div>${gd}${gn}</div>` : '')}
+          <ul class="items">${g.items.map(i => item(i, itemsHaveImg)).join('')}</ul>
+        </div>`;
+      }
+      function render() {
+        const cats = M[tab];
+        document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+        document.getElementById('panel').setAttribute('aria-labelledby', tab === 'food' ? 'tab-food' : 'tab-drinks');
+        document.getElementById('cat-links').innerHTML = cats.map(c => `<a href="#${c.id}">${esc(tx(c.t))}</a>`).join('');
+        document.getElementById('panel').innerHTML = cats.map(c => {
+          const n = c.note ? `<p class="gnote" style="margin:-1rem 0 1.4rem">${esc(note(c.note))}</p>` : '';
+          const big = c.groups.length === 1 && !c.groups[0].name && !c.groups[0].img;
+          const body = big
+            ? `<ul class="items carta-grid" style="margin:0">${c.groups[0].items.map(i => item(i, c.groups[0].items.some(x => x.img))).join('')}</ul>`
+            : `<div class="carta-grid">${c.groups.map(group).join('')}</div>`;
+          return `<section class="carta-cat" id="${c.id}"><h2>${esc(tx(c.t))}</h2>${n}${body}</section>`;
+        }).join('');
+      }
+      document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+        tab = b.dataset.tab;
+        history.replaceState(null, '', tab === 'drinks' ? '#bebidas' : location.pathname);
+        render();
+      }));
+      // Flechas izquierda/derecha entre pestañas
+      document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        tab = tab === 'food' ? 'drinks' : 'food';
+        render();
+        document.querySelector(`.tab[data-tab="${tab}"]`).focus();
+      });
+      render();
+      window.addEventListener('languageChanged', render);
+    })();
+  </script>
 </body>
 </html>

@@ -323,5 +323,69 @@
     "viewBarMenu": "Karta Baru",
     "reserveNow": "Zarezerwuj Teraz",
     "contact": "Kontakt"
+  },
+  "site": {
+    "nav": {
+      "menu": "Menu",
+      "week": "W tym tygodniu",
+      "visit": "Jak dojechać",
+      "reserve": "Rezerwacja",
+      "call": "Zadzwoń",
+      "open": "Otwórz menu",
+      "close": "Zamknij menu",
+      "home": "Start",
+      "skip": "Przejdź do treści"
+    },
+    "hero": {
+      "lead": "Kuchnia kolumbijska i wenezuelska, tropikalne koktajle i latynoska muzyka na żywo w centrum Warszawy.",
+      "menu": "Zobacz menu",
+      "visit": "Jak dojechać",
+      "photoAlt": "Latynoski zespół grający na żywo w Macondo"
+    },
+    "week": {
+      "title": "W tym tygodniu w Macondo",
+      "lead": "Koncerty, wieczory salsy i dania dnia. Najpierw ogłaszamy je na Instagramie.",
+      "stories": "Dzisiejsze relacje",
+      "posts": "Najnowsze posty",
+      "follow": "Obserwuj na Instagramie",
+      "fallback": "Wieczory z muzyką, koncerty i nowości tygodnia ogłaszamy na naszym Instagramie.",
+      "close": "Zamknij",
+      "prev": "Poprzednie",
+      "next": "Następne",
+      "viewOnIg": "Zobacz na Instagramie"
+    },
+    "taste": {
+      "title": "Na początek",
+      "lead": "Arepy, patacones i empanadas robione na miejscu, według przepisów z wybrzeża i z Andów.",
+      "all": "Zobacz całe menu"
+    },
+    "visit": {
+      "title": "Odwiedź nas",
+      "address": "Adres",
+      "phone": "Telefon",
+      "email": "E-mail do rezerwacji",
+      "directions": "Otwórz w Mapach Google",
+      "groups": "Dla grup powyżej 10 osób napisz do nas.",
+      "mapTitle": "Mapa dojazdu do Macondo w Warszawie"
+    },
+    "reserve": {
+      "title": "Zarezerwuj stolik"
+    },
+    "footer": {
+      "tagline": "Latynoska restauracja i bar w Warszawie.",
+      "credit": "Strona: Sebastian Aguilar"
+    },
+    "carta": {
+      "title": "Menu",
+      "lead": "Ceny w złotych. Nazwy dań zostawiamy po hiszpańsku: zapytaj, jeśli coś jest niejasne.",
+      "food": "Jedzenie",
+      "drinks": "Napoje",
+      "service": "Do rachunku grup od 5 osób doliczamy 10% serwisu.",
+      "feedback": "Coś było nie tak? Powiedz obsłudze albo napisz na",
+      "glass": "kieliszek",
+      "bottle": "butelka",
+      "small": "0,33 l",
+      "large": "1 l"
+    }
   }
 }

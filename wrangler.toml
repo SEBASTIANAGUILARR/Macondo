@@ -32,6 +32,11 @@ name = "RL_STRICT"
 namespace_id = "1002"
 simple = { limit = 5, period = 60 }
 
+# Guarda el permiso de Instagram renovado automáticamente
+[[kv_namespaces]]
+binding = "IG_KV"
+id = "5a033573c7f148cf9bd8eecf1f06d87d"
+
 [vars]
 SITE_URL = "https://macondo.pl"
 ZEPTOMAIL_API_HOST = "api.zeptomail.eu"

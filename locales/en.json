@@ -323,5 +323,69 @@
     "viewBarMenu": "Bar Menu",
     "reserveNow": "Reserve Now",
     "contact": "Contact"
+  },
+  "site": {
+    "nav": {
+      "menu": "Menu",
+      "week": "This week",
+      "visit": "Visit us",
+      "reserve": "Book",
+      "call": "Call",
+      "open": "Open menu",
+      "close": "Close menu",
+      "home": "Home",
+      "skip": "Skip to content"
+    },
+    "hero": {
+      "lead": "Colombian and Venezuelan cooking, tropical cocktails and live Latin music in the centre of Warsaw.",
+      "menu": "See the menu",
+      "visit": "Get directions",
+      "photoAlt": "Latin band playing live at Macondo"
+    },
+    "week": {
+      "title": "This week at Macondo",
+      "lead": "Concerts, salsa nights and daily specials. We post them on Instagram first.",
+      "stories": "Today's stories",
+      "posts": "Latest posts",
+      "follow": "Follow on Instagram",
+      "fallback": "Music nights, concerts and this week's news are announced on our Instagram.",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "viewOnIg": "View on Instagram"
+    },
+    "taste": {
+      "title": "To start",
+      "lead": "Arepas, patacones and empanadas made in-house, with recipes from the coast and the Andes.",
+      "all": "See the full menu"
+    },
+    "visit": {
+      "title": "Visit us",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Bookings email",
+      "directions": "Open in Google Maps",
+      "groups": "For groups of more than 10, write to us.",
+      "mapTitle": "Map of Macondo in Warsaw"
+    },
+    "reserve": {
+      "title": "Book a table"
+    },
+    "footer": {
+      "tagline": "Latin restaurant and bar in Warsaw.",
+      "credit": "Website by Sebastian Aguilar"
+    },
+    "carta": {
+      "title": "Menu",
+      "lead": "Prices in złoty. Dish names are kept in Spanish: ask us if anything is unclear.",
+      "food": "Food",
+      "drinks": "Drinks",
+      "service": "We add a 10% service charge for groups of 5 or more.",
+      "feedback": "Something not right? Tell our team or write to",
+      "glass": "glass",
+      "bottle": "bottle",
+      "small": "0.33 l",
+      "large": "1 l"
+    }
   }
 }
