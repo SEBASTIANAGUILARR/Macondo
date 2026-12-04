@@ -360,9 +360,9 @@
       "title": "Visítanos",
       "address": "Dirección",
       "phone": "Teléfono",
-      "email": "Email de reservas",
+      "email": "Email",
       "directions": "Abrir en Google Maps",
-      "groups": "Para grupos de más de 10 personas, escríbenos.",
+      "groups": "¿Grupos o eventos privados? Escríbenos.",
       "mapTitle": "Mapa de Macondo en Varsovia"
     },
     "reserve": {

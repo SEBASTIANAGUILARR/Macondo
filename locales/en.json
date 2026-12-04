@@ -363,9 +363,9 @@
       "title": "Visit us",
       "address": "Address",
       "phone": "Phone",
-      "email": "Bookings email",
+      "email": "Email",
       "directions": "Open in Google Maps",
-      "groups": "For groups of more than 10, write to us.",
+      "groups": "Groups or private events? Write to us.",
       "mapTitle": "Map of Macondo in Warsaw"
     },
     "reserve": {

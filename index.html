@@ -18,7 +18,6 @@
   <script src="components/site.js"></script>
   <script src="components/menu-data.js"></script>
   <script src="components/instagram-feed.js"></script>
-  <script src="components/supabase-client.js"></script>
   <script src="components/cookie-consent.js"></script>
   <script src="components/analytics-tracker.js"></script>
 </head>
@@ -74,43 +73,6 @@
       </div>
     </section>
 
-    <!-- Reservas (solo si están activas en el panel) -->
-    <section class="section on-dark torn-up hidden" id="reservas" style="--torn-color: var(--selva)">
-      <div class="wrap">
-        <h2 class="h-section" style="margin-bottom:1.2rem" data-i18n="site.reserve.title">Reserva tu mesa</h2>
-        <div class="reserve-notes">
-          <p data-i18n-html="reservations.policyDuration">Cada reserva tiene una duración máxima de <strong>3 horas</strong> a partir de la hora reservada.</p>
-          <p data-i18n-html="reservations.policyGrace">Si no se presenta en la hora indicada, dispone de un plazo máximo de <strong>30 minutos</strong> de cortesía.</p>
-          <p data-i18n-html="reservations.groupText">¿Necesita una reserva para <strong>más de 10 personas</strong>? Escríbanos directamente.</p>
-        </div>
-        <div id="availability-message" class="hidden"></div>
-        <form id="reservation-form" class="reserve-form">
-          <div class="row">
-            <div><label for="nombre" data-i18n="reservations.fullName">Nombre completo</label><input type="text" id="nombre" required autocomplete="name"></div>
-            <div><label for="email" data-i18n="reservations.email">Correo electrónico</label><input type="email" id="email" required autocomplete="email"></div>
-          </div>
-          <div class="row">
-            <div><label for="telefono" data-i18n="reservations.phone">Teléfono</label><input type="tel" id="telefono" required autocomplete="tel"></div>
-            <div><label for="personas" data-i18n="reservations.people">Personas</label>
-              <select id="personas" required>
-                <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-                <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
-              </select>
-            </div>
-          </div>
-          <div class="row">
-            <div><label for="fecha" data-i18n="reservations.date">Fecha</label><input type="date" id="fecha" required></div>
-            <div><label for="hora-entrada" data-i18n="reservations.entryTime">Hora</label><select id="hora-entrada" required><option value="" data-i18n="reservations.selectTime">Seleccionar hora</option></select></div>
-          </div>
-          <div><label for="comentarios" data-i18n="reservations.comments">Comentarios</label><textarea id="comentarios" rows="3"></textarea></div>
-          <label class="check"><input id="reservas-consent-confirm" type="checkbox" required><span data-i18n="reservations.consentConfirm">Acepto recibir confirmaciones relacionadas con mi reserva.</span></label>
-          <label class="check"><input id="reservas-consent-marketing" type="checkbox"><span data-i18n="reservations.consentMarketing">Acepto recibir promociones y los próximos eventos.</span></label>
-          <div><button type="submit" class="btn btn-yellow"><span data-i18n="reservations.reserveButton">Reservar mesa</span></button></div>
-          <p class="reserve-notes" style="color:inherit;opacity:.85" data-i18n="reservations.approvalNotice">La reserva debe ser aprobada por nuestro equipo. Recibirás la confirmación por email.</p>
-        </form>
-      </div>
-    </section>
-
     <!-- Visítanos -->
     <section class="section on-red torn-up" id="visitanos" style="--torn-color: var(--achiote)">
       <div class="wrap visit">
@@ -119,10 +81,10 @@
           <dl>
             <div><dt data-i18n="site.visit.address">Dirección</dt><dd id="info-address"></dd></div>
             <div><dt data-i18n="site.visit.phone">Teléfono</dt><dd><a id="info-phone"></a></dd></div>
-            <div><dt data-i18n="site.visit.email">Email de reservas</dt><dd><a id="info-email"></a></dd></div>
+            <div><dt data-i18n="site.visit.email">Email</dt><dd><a id="info-email"></a></dd></div>
           </dl>
           <a class="btn btn-yellow" id="info-maps" target="_blank" rel="noopener" data-i18n="site.visit.directions">Abrir en Google Maps</a>
-          <p class="note" style="margin-top:1.2rem" data-i18n="site.visit.groups">Para grupos de más de 10 personas, escríbenos.</p>
+          <p class="note" style="margin-top:1.2rem" data-i18n="site.visit.groups">¿Grupos o eventos privados? Escríbenos.</p>
         </div>
         <iframe class="map" title="Mapa de Macondo en Varsovia" data-i18n-title="site.visit.mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://www.google.com/maps?q=52.2250841,21.01948&z=16&output=embed"></iframe>
@@ -158,14 +120,8 @@
       renderTaste();
       window.addEventListener('languageChanged', renderTaste);
 
-      // Secciones activables desde el panel de admin
-      window.loadMacondoConfig().then(cfg => {
-        if (cfg.reservations_enabled) document.getElementById('reservas').classList.remove('hidden');
-        const target = location.hash ? document.querySelector(location.hash) : null;
-        if (target) target.scrollIntoView();
-      });
       if (location.pathname === '/reservas' || location.pathname === '/contacto') {
-        setTimeout(() => document.getElementById(location.pathname === '/reservas' ? 'reservas' : 'visitanos')?.scrollIntoView(), 300);
+        setTimeout(() => document.getElementById('visitanos')?.scrollIntoView(), 300);
       }
     })();
   </script>

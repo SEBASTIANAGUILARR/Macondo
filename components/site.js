@@ -79,7 +79,6 @@
             <li><a href="/menu" data-i18n="site.nav.menu">La carta</a></li>
             <li><a href="/events" data-i18n="site.nav.week">Esta semana</a></li>
             <li><a href="/#visitanos" data-i18n="site.nav.visit">Visítanos</a></li>
-            <li class="hidden" data-reserve-link><a href="/#reservas" data-i18n="site.nav.reserve">Reservar</a></li>
           </ul>
           <div class="bottom">
             <a class="btn btn-yellow" href="${INFO.phoneHref}">${icon.phone}<span>${INFO.phone}</span></a>
@@ -110,17 +109,6 @@
       bindLang(this);
       window.addEventListener('languageChanged', () => { applyHere(this); syncLang(); });
       applyHere(this);
-
-      // Si las reservas están activas, el botón principal pasa a "Reservar"
-      window.addEventListener('macondo:config', (e) => {
-        if (e.detail && e.detail.reservations_enabled) {
-          const cta = this.querySelector('#header-cta');
-          cta.href = '/#reservas';
-          cta.innerHTML = '<span data-i18n="site.nav.reserve">Reservar</span>';
-          this.querySelector('[data-reserve-link]')?.classList.remove('hidden');
-          applyHere(this);
-        }
-      });
     }
   }
 
@@ -169,17 +157,4 @@
   customElements.define('site-header', SiteHeader);
   customElements.define('site-footer', SiteFooter);
 
-  // Configuración pública (qué secciones están activas)
-  window.loadMacondoConfig = async function () {
-    const def = { reservations_enabled: false, menu_enabled: true, events_enabled: true };
-    try {
-      const r = await fetch('/.netlify/functions/site-config');
-      const j = await r.json();
-      const cfg = { ...def, ...(j && j.config) };
-      window.dispatchEvent(new CustomEvent('macondo:config', { detail: cfg }));
-      return cfg;
-    } catch (e) {
-      return def;
-    }
-  };
 })();

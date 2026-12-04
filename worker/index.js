@@ -7,7 +7,9 @@ import processEmailJobs from '../netlify/functions/process-email-jobs.mjs';
 
 const FN_PREFIXES = ['/.netlify/functions/', '/api/'];
 // Reescrituras 200 que hacía netlify.toml
-const REWRITES = { '/reservas': '/', '/contacto': '/' };
+const REWRITES = { '/contacto': '/' };
+// /reservas ya no existe: redirige a la sección de contacto
+const REDIRECTS = { '/reservas': '/#visitanos' };
 
 // Orígenes que pueden llamar a la API desde un navegador
 const ALLOWED_ORIGINS = new Set([
@@ -153,6 +155,9 @@ export default {
       }
       return withApiHeaders(response, request);
     }
+
+    const redirect = REDIRECTS[url.pathname.replace(/\/+$/, '')];
+    if (redirect) return Response.redirect(new URL(redirect, url).toString(), 301);
 
     const rewrite = REWRITES[url.pathname.replace(/\/+$/, '')];
     if (rewrite) {

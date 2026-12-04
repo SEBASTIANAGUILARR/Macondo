@@ -363,9 +363,9 @@
       "title": "Odwiedź nas",
       "address": "Adres",
       "phone": "Telefon",
-      "email": "E-mail do rezerwacji",
+      "email": "E-mail",
       "directions": "Otwórz w Mapach Google",
-      "groups": "Dla grup powyżej 10 osób napisz do nas.",
+      "groups": "Grupy lub imprezy prywatne? Napisz do nas.",
       "mapTitle": "Mapa dojazdu do Macondo w Warszawie"
     },
     "reserve": {

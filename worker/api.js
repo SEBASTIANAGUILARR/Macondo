@@ -111,8 +111,7 @@ async function availability(url, env) {
 
 export async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/+$/, '');
-  if (path === '/api/reservation' && request.method === 'POST') return createReservation(request, env);
-  if (path === '/api/availability' && request.method === 'GET') return availability(url, env);
+  // Reservas online desactivadas: la web ya no ofrece reservas.
   return null;
 }
 
