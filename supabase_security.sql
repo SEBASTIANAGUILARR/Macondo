@@ -44,7 +44,7 @@ declare
   tables text[] := array[
     'admins','analytics','clients','events','menu_items','orders','reservations',
     'email_jobs','email_templates','cover_config','cover_intents','cover_tickets',
-    'site_config','staff_users','images'
+    'site_config','staff_users','images','email_campaigns'
   ];
 begin
   foreach t in array tables loop
