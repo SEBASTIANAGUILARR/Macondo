@@ -3,6 +3,8 @@ main = "worker/index.js"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
+workers_dev = true
+
 # Dominio propio
 routes = [
   { pattern = "macondo.pl", custom_domain = true },
